@@ -1,0 +1,249 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #160812, #2b0d25, #120817);
+    color: white;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+.screen {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+}
+
+.hidden {
+    display: none;
+}
+
+
+/* Opening card */
+
+.birthday-card {
+    text-align: center;
+    padding: 50px 35px;
+
+    width: min(90%, 600px);
+
+    background: rgba(255, 255, 255, 0.07);
+
+    border: 1px solid rgba(255, 150, 200, 0.4);
+    border-radius: 25px;
+
+    box-shadow:
+        0 0 30px rgba(255, 70, 150, 0.2),
+        inset 0 0 30px rgba(255, 100, 180, 0.05);
+
+    backdrop-filter: blur(10px);
+}
+
+.heart {
+    font-size: 70px;
+    color: #ff6fae;
+
+    text-shadow:
+        0 0 10px #ff6fae,
+        0 0 30px #ff2f92;
+
+    animation: heartbeat 1.4s infinite;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 60px);
+    margin: 15px 0;
+
+    color: #ffd6e8;
+
+    text-shadow:
+        0 0 10px #ff6fae,
+        0 0 30px #ff2f92;
+}
+
+.subtitle {
+    font-size: 20px;
+    color: #f8c9dc;
+    margin-bottom: 35px;
+}
+
+
+/* Buttons */
+
+button {
+    padding: 15px 28px;
+
+    border: 1px solid #ff72b6;
+    border-radius: 30px;
+
+    background: rgba(255, 70, 150, 0.15);
+    color: #ffd9e9;
+
+    font-size: 17px;
+    font-family: Georgia, serif;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 15px rgba(255, 70, 150, 0.3);
+
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+
+    background: #ff4f9a;
+    color: white;
+
+    box-shadow:
+        0 0 15px #ff4f9a,
+        0 0 40px #ff2f92;
+}
+
+
+/* Love letter */
+
+#letterSection {
+    position: relative;
+}
+
+.letter-card {
+    position: relative;
+    z-index: 2;
+
+    width: min(90%, 700px);
+
+    padding: 45px;
+
+    background: rgba(30, 10, 25, 0.88);
+
+    border: 1px solid rgba(255, 120, 180, 0.5);
+    border-radius: 25px;
+
+    box-shadow:
+        0 0 30px rgba(255, 50, 150, 0.25),
+        0 0 80px rgba(150, 30, 100, 0.15);
+
+    text-align: center;
+}
+
+.small-heart {
+    color: #ff6fae;
+    font-size: 40px;
+
+    text-shadow: 0 0 20px #ff2f92;
+}
+
+h2 {
+    font-size: 38px;
+    color: #ffd6e8;
+
+    margin-top: 10px;
+
+    text-shadow: 0 0 15px #ff4f9a;
+}
+
+.letter {
+    margin: 30px auto;
+
+    max-width: 570px;
+
+    text-align: left;
+
+    color: #ffe6f0;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.signature {
+    text-align: right;
+    color: #ffb6d5;
+    margin-top: 35px;
+}
+
+
+/* Floating hearts */
+
+.floating-hearts {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+}
+
+.floating-heart {
+    position: absolute;
+
+    bottom: -50px;
+
+    color: #ff6fae;
+
+    font-size: 25px;
+
+    opacity: 0.8;
+
+    animation: floatUp linear forwards;
+
+    text-shadow:
+        0 0 10px #ff4f9a,
+        0 0 20px #ff2f92;
+}
+
+
+/* Animations */
+
+@keyframes heartbeat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+@keyframes floatUp {
+
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+/* Phone */
+
+@media (max-width: 600px) {
+
+    .letter-card {
+        padding: 30px 22px;
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+
+    .letter {
+        font-size: 16px;
+    }
+
+}
